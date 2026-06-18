@@ -1,0 +1,15 @@
+{
+  "name": "todo-cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "commonjs",
+  "bin": {
+    "todo": "./bin/todo.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/phase1-cli.test.js"
+  }
+}
