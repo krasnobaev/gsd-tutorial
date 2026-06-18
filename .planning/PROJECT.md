@@ -1,0 +1,67 @@
+# Todo CLI
+
+## What This Is
+
+Todo CLI is a small Node.js command-line tool for managing personal to-do items from the terminal. It supports adding tasks, listing them, and marking them done with simple commands like `todo add`, `todo list`, and `todo done`. It is built for a single local user who wants a simpler personal workflow without external services or dependencies.
+
+## Core Value
+
+Managing personal to-dos from the terminal should be fast, simple, and reliable.
+
+## Requirements
+
+### Validated
+
+(None yet — ship to validate)
+
+### Active
+
+- [ ] User can add a to-do item from the command line.
+- [ ] User can list saved to-do items from the command line.
+- [ ] User can mark a saved to-do item as done by stable ID.
+- [ ] To-do items persist reliably in a local `todos.json` file.
+- [ ] The CLI runs using only Node.js built-in modules.
+
+### Out of Scope
+
+- Edit and delete commands in v1 — keep the first release tightly scoped to the core flow.
+- Multi-user sync or cloud storage — this is for local personal use only.
+- External package dependencies — the project explicitly targets Node built-ins only.
+
+## Context
+
+This is a greenfield Node.js CLI project for personal use. The tool is motivated by wanting a simpler personal to-do flow directly in the terminal rather than using a heavier app or service. The expected v1 outcome is a reliable local CLI with add, list, and mark-done commands backed by JSON persistence.
+
+## Constraints
+
+- **Tech stack**: Node.js built-ins only — the project should avoid external dependencies.
+- **Persistence**: Local `todos.json` file — all task data must be stored on disk in a simple local file.
+- **Interface**: Command-line only — the product is intentionally a terminal workflow, not a GUI or web app.
+
+## Key Decisions
+
+| Decision | Rationale | Outcome |
+|----------|-----------|---------|
+| Use a local `todos.json` file for storage | Keeps persistence simple and transparent for a personal CLI | — Pending |
+| Use stable numeric item IDs for `todo done` | Allows users to reference tasks consistently even if list ordering changes | — Pending |
+| Use only Node.js built-in modules | Keeps the tool dependency-free and easy to run locally | — Pending |
+
+## Evolution
+
+This document evolves at phase transitions and milestone boundaries.
+
+**After each phase transition** (via `/gsd-transition`):
+1. Requirements invalidated? → Move to Out of Scope with reason
+2. Requirements validated? → Move to Validated with phase reference
+3. New requirements emerged? → Add to Active
+4. Decisions to log? → Add to Key Decisions
+5. "What This Is" still accurate? → Update if drifted
+
+**After each milestone** (via `/gsd-complete-milestone`):
+1. Full review of all sections
+2. Core Value check — still the right priority?
+3. Audit Out of Scope — reasons still valid?
+4. Update Context with current state
+
+---
+*Last updated: 2026-06-18 after initialization*
