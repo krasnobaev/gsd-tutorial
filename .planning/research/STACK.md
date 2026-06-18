@@ -33,7 +33,7 @@ This project should be a **plain Node.js 22 LTS CommonJS CLI** with **zero exter
 | Concern | Recommendation | Why | Confidence |
 |---|---|---|---|
 | Storage format | **Human-readable JSON** | Matches the project constraint, is transparent, and is trivial to inspect or repair manually. | **HIGH** |
-| File location | **Resolve `todos.json` from `process.cwd()`** | This matches the explicit “local `todos.json`” constraint and keeps behavior obvious in a greenfield personal tool. | **MEDIUM** |
+| File location | **Use a deterministic project-local `data/todos.json` path** | This matches the project decision to keep one stable data file for this repository and avoids accidental per-directory databases. | **HIGH** |
 | ID strategy | **Persist `nextId` and explicit numeric `id` on each item** | Stable numeric IDs must not depend on array index. A stored counter is the simplest correct solution. | **HIGH** |
 | Write strategy | **Write temp sibling file, then rename over `todos.json`** | Safer than overwriting the main file in place and still fully doable with built-ins only. | **HIGH** |
 | Concurrency model | **Assume one local process/user at a time** | This matches the product scope. Do not build locking or multi-writer coordination into v1. | **HIGH** |
@@ -59,7 +59,7 @@ Suggested persisted shape:
 | `src/todo-service.js` | Business rules | Add/list/done logic, ID allocation, validation | **MEDIUM** |
 | `src/todo-store.js` | Persistence | Only module allowed to touch filesystem APIs | **MEDIUM** |
 | `src/formatters.js` | Terminal output | Keep list rendering and messages separate from rules | **MEDIUM** |
-| `todos.json` | Durable local state | Keep as the single source of truth | **HIGH** |
+| `data/todos.json` | Durable local state | Keep as the single source of truth in a deterministic project-local path | **HIGH** |
 | `test/*.test.js` | Automated tests | Cover parser, service, and persistence edge cases with `node:test` | **HIGH** |
 
 Recommended shape:
@@ -76,7 +76,8 @@ test/
   cli.test.js
   todo-service.test.js
   todo-store.test.js
-todos.json
+data/
+  todos.json
 package.json
 ```
 

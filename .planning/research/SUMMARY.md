@@ -11,7 +11,7 @@ This project is a deliberately small, single-user terminal tool: a personal to-d
 
 The recommended approach is to optimize for boring reliability, not feature breadth. Ship stable numeric IDs, human-readable JSON, clear usage/errors, and safe persistence before any polish. Architecture should stay layered: entrypoint and CLI parsing, service for business rules, store for filesystem access, and simple output formatting. That gives enough separation to test the core logic well without over-engineering.
 
-The main risks are data integrity and scope drift. The biggest implementation hazards are corrupting `todos.json`, losing updates from overlapping invocations, using array index as identity, and creating ambiguous file-location behavior. Mitigate them early by choosing one deterministic storage policy, storing `nextId` plus explicit item IDs, validating input before I/O, and using temp-file write + rename for saves.
+The main risks are data integrity and scope drift. The biggest implementation hazards are corrupting `todos.json`, losing updates from overlapping invocations, and using array index as identity. File-location ambiguity was resolved during initialization by choosing a deterministic project-local `data/todos.json` path. Mitigate the remaining risks by storing `nextId` plus explicit item IDs, validating input before I/O, and using temp-file write + rename for saves.
 
 ## Key Findings
 
@@ -130,7 +130,7 @@ Phases with standard patterns (skip research-phase):
 
 ### Gaps to Address
 
-- **Storage location policy:** choose whether `todos.json` is project-local by cwd or user-global/deterministic absolute path; document it before implementation.
+- **Storage location policy:** resolved during initialization as deterministic project-local `data/todos.json`; preserve that choice in implementation and docs.
 - **Schema contract:** architecture and pitfalls suggest adding `version`; stack examples omit it. Decide now to avoid migration churn later.
 - **Concurrency stance:** decide whether v1 explicitly disallows overlapping writes or includes a simple lock/exclusive-open safeguard.
 - **Timestamp scope:** architecture includes `createdAt`/`completedAt`, but feature research does not require them; treat them as optional unless they directly help v1 reliability.

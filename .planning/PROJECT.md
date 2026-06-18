@@ -42,7 +42,7 @@ This is a greenfield Node.js CLI project for personal use. The tool is motivated
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Use a local `todos.json` file for storage | Keeps persistence simple and transparent for a personal CLI | — Pending |
+| Use a deterministic project-local `data/todos.json` file for storage | Keeps persistence simple, transparent, and consistent across CLI runs in this repository | — Pending |
 | Use stable numeric item IDs for `todo done` | Allows users to reference tasks consistently even if list ordering changes | — Pending |
 | Use only Node.js built-in modules | Keeps the tool dependency-free and easy to run locally | — Pending |
 
