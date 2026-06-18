@@ -1,36 +1,36 @@
 ---
 gsd_state_version: '1.0'
-status: planning
+status: in_progress
 progress:
   total_phases: 3
-  completed_phases: 0
-  total_plans: 0
-  completed_plans: 0
-  percent: 0
+  completed_phases: 1
+  total_plans: 2
+  completed_plans: 2
+  percent: 33
 ---
 
 # Project State
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-06-18)
+See: .planning/PROJECT.md (updated 2026-06-19)
 
 **Core value:** Managing personal to-dos from the terminal should be fast, simple, and reliable.
-**Current focus:** Phase 1 - Command Surface & Storage Bootstrap
+**Current focus:** Phase 2 - Persistent Add/List Workflow
 
 ## Current Position
 
-Phase: 1 of 3 (Command Surface & Storage Bootstrap)
+Phase: 2 of 3 (Persistent Add/List Workflow)
 Plan: 0 of 0 in current phase
-Status: Ready to plan
-Last activity: 2026-06-19 — Phase 1 context captured for command contract and storage bootstrap decisions.
+Status: Ready for discussion
+Last activity: 2026-06-19 — Phase 1 executed and verified complete.
 
-Progress: [░░░░░░░░░░] 0%
+Progress: [███░░░░░░░] 33%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 0
+- Total plans completed: 2
 - Average duration: -
 - Total execution time: 0.0 hours
 
@@ -38,11 +38,11 @@ Progress: [░░░░░░░░░░] 0%
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| - | - | - | - |
+| 1 | 2 | 2 | - |
 
 **Recent Trend:**
-- Last 5 plans: none
-- Trend: Stable
+- Last 5 plans: 01-01, 01-02
+- Trend: Positive
 
 ## Accumulated Context
 
@@ -51,9 +51,9 @@ Progress: [░░░░░░░░░░] 0%
 Decisions are logged in PROJECT.md Key Decisions table.
 Recent decisions affecting current work:
 
-- [Initialization]: Preserve deterministic project-local storage at `data/todos.json`.
-- [Initialization]: Preserve stable numeric IDs for `todo done`.
-- [Initialization]: Keep the implementation Node.js built-ins only.
+- [Phase 1]: Preserve deterministic project-local storage at `data/todos.json`.
+- [Phase 1]: Keep the implementation Node.js built-ins only.
+- [Phase 1]: Help output stays terse, command-ordered, and example-driven.
 
 ### Pending Todos
 
@@ -73,5 +73,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-06-19 00:28 +03:00
-Stopped at: Phase 1 context gathered
-Resume file: .planning/phases/01-command-surface-storage-bootstrap/01-CONTEXT.md
+Stopped at: Phase 1 verified complete; Phase 2 ready for discussion
+Resume file: None

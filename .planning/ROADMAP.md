@@ -12,7 +12,7 @@ This roadmap delivers a small, trustworthy local todo CLI in three phases: first
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Command Surface & Storage Bootstrap** - The CLI responds predictably and initializes project-local storage automatically.
+- [x] **Phase 1: Command Surface & Storage Bootstrap** - The CLI responds predictably and initializes project-local storage automatically.
 - [ ] **Phase 2: Persistent Add/List Workflow** - Users can save and review todos with stable numeric IDs.
 - [ ] **Phase 3: Reliable Completion by Stable ID** - Users can finish tasks safely and get clear errors for invalid completion requests.
 
@@ -29,8 +29,8 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. User can run the CLI before any data file exists and have valid empty storage initialized automatically.
 **Plans**: 2 plans
 Plans:
-- [ ] 01-01-PLAN.md — Lock the help and validation contract with executable CLI smoke tests and routing.
-- [ ] 01-02-PLAN.md — Add deterministic storage bootstrap and empty-state `todo list` behavior.
+- [x] 01-01-PLAN.md — Lock the help and validation contract with executable CLI smoke tests and routing.
+- [x] 01-02-PLAN.md — Add deterministic storage bootstrap and empty-state `todo list` behavior.
 
 ### Phase 2: Persistent Add/List Workflow
 **Goal**: Users can add and review personal todos from the terminal with stable numeric IDs in deterministic project-local storage.
@@ -63,6 +63,6 @@ Phases execute in numeric order: 1 → 2 → 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Command Surface & Storage Bootstrap | 0/2 | Not started | - |
+| 1. Command Surface & Storage Bootstrap | 2/2 | Complete | 2026-06-19 |
 | 2. Persistent Add/List Workflow | 0/TBD | Not started | - |
 | 3. Reliable Completion by Stable ID | 0/TBD | Not started | - |

@@ -59,9 +59,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CMD-02 | Phase 2 | Pending |
 | CMD-03 | Phase 3 | Pending |
 | DATA-01 | Phase 2 | Pending |
-| DATA-02 | Phase 1 | Pending |
+| DATA-02 | Phase 1 | Complete |
 | DATA-03 | Phase 3 | Pending |
-| UX-01 | Phase 1 | Pending |
+| UX-01 | Phase 1 | Complete |
 | UX-02 | Phase 3 | Pending |
 
 **Coverage:**
@@ -71,4 +71,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-06-18*
-*Last updated: 2026-06-19 after roadmap creation*
+*Last updated: 2026-06-19 after Phase 1 verification*
