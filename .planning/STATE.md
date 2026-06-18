@@ -23,7 +23,7 @@ See: .planning/PROJECT.md (updated 2026-06-18)
 Phase: 1 of 3 (Command Surface & Storage Bootstrap)
 Plan: 0 of 0 in current phase
 Status: Ready to plan
-Last activity: 2026-06-19 — Initial roadmap created for the MVP todo CLI.
+Last activity: 2026-06-19 — Phase 1 context captured for command contract and storage bootstrap decisions.
 
 Progress: [░░░░░░░░░░] 0%
 
@@ -73,5 +73,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-06-19 00:28 +03:00
-Stopped at: Roadmap created; Phase 1 is ready for planning.
-Resume file: None
+Stopped at: Phase 1 context gathered
+Resume file: .planning/phases/01-command-surface-storage-bootstrap/01-CONTEXT.md
