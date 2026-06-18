@@ -27,7 +27,10 @@ Decimal phases appear between their surrounding integers in numeric order.
   1. User receives clear usage guidance when they run an unknown command.
   2. User receives clear usage guidance when they omit required arguments for a supported command.
   3. User can run the CLI before any data file exists and have valid empty storage initialized automatically.
-**Plans**: TBD
+**Plans**: 2 plans
+Plans:
+- [ ] 01-01-PLAN.md — Lock the help and validation contract with executable CLI smoke tests and routing.
+- [ ] 01-02-PLAN.md — Add deterministic storage bootstrap and empty-state `todo list` behavior.
 
 ### Phase 2: Persistent Add/List Workflow
 **Goal**: Users can add and review personal todos from the terminal with stable numeric IDs in deterministic project-local storage.
@@ -60,6 +63,6 @@ Phases execute in numeric order: 1 → 2 → 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Command Surface & Storage Bootstrap | 0/TBD | Not started | - |
+| 1. Command Surface & Storage Bootstrap | 0/2 | Not started | - |
 | 2. Persistent Add/List Workflow | 0/TBD | Not started | - |
 | 3. Reliable Completion by Stable ID | 0/TBD | Not started | - |
