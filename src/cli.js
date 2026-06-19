@@ -1,5 +1,5 @@
 const { renderHelp, renderCommandUsage } = require('./help');
-const { ensureTodoStore } = require('./storage-bootstrap');
+const { addTodo, listTodos } = require('./todo-service');
 
 function write(stream, text) {
   stream.write(text);
@@ -22,14 +22,22 @@ function showMissingArgument(io, command, message) {
   return 1;
 }
 
-function showNotImplemented(io, command) {
-  write(io.stderr, `${command} is not implemented yet.\n`);
-  write(io.stderr, 'Use `todo list` or `todo help` for now.\n');
-  return 1;
-}
-
 function showEmptyList(io) {
   write(io.stdout, 'No todos yet. Use `todo add "<text>"` to add your first item.\n');
+  return 0;
+}
+
+function showAddSuccess(io, todo) {
+  write(io.stdout, `Added todo #${todo.id}: ${todo.title}\n`);
+  return 0;
+}
+
+function showTodoList(io, todos) {
+  const output = todos
+    .map((todo) => `${todo.id}. [${todo.done ? 'x' : ' '}] ${todo.title}`)
+    .join('\n');
+
+  write(io.stdout, `${output}\n`);
   return 0;
 }
 
@@ -50,7 +58,16 @@ function run(argv, io = process, options = {}) {
       return showMissingArgument(io, 'add', 'Missing required text for add.');
     }
 
-    return showNotImplemented(io, 'add');
+    try {
+      const todo = addTodo(rest[0], options);
+      return showAddSuccess(io, todo);
+    } catch (error) {
+      if (error.code === 'INVALID_TODO_TITLE') {
+        return showMissingArgument(io, 'add', error.message);
+      }
+
+      throw error;
+    }
   }
 
   if (command === 'done') {
@@ -58,17 +75,19 @@ function run(argv, io = process, options = {}) {
       return showMissingArgument(io, 'done', 'Missing required ID for done.');
     }
 
-    return showNotImplemented(io, 'done');
+    write(io.stderr, `${command} is not implemented yet.\n`);
+    write(io.stderr, 'Use `todo list` or `todo help` for now.\n');
+    return 1;
   }
 
   if (command === 'list') {
-    const store = ensureTodoStore(options);
+    const todos = listTodos(options);
 
-    if (store.data.items.length === 0) {
+    if (todos.length === 0) {
       return showEmptyList(io);
     }
 
-    return 0;
+    return showTodoList(io, todos);
   }
 
   return showUnknownCommand(io, command);

@@ -14,13 +14,13 @@ Managing personal to-dos from the terminal should be fast, simple, and reliable.
 
 - ✓ Clear CLI help and validation guidance for bare, unknown, and missing-argument command flows — Phase 1
 - ✓ Automatic project-local empty-store bootstrap on `todo list` — Phase 1
+- ✓ User can add a to-do item from the command line with stable numeric IDs and persisted timestamps — Phase 2
+- ✓ User can list saved to-do items from the command line with visible ID and done status — Phase 2
+- ✓ To-do items persist reliably in deterministic project-local `data/todos.json` storage across CLI runs — Phase 2
 
 ### Active
 
-- [ ] User can add a to-do item from the command line.
-- [ ] User can list saved to-do items from the command line.
 - [ ] User can mark a saved to-do item as done by stable ID.
-- [ ] To-do items persist reliably in a local `todos.json` file.
 - [ ] The CLI runs using only Node.js built-in modules.
 
 ### Out of Scope
@@ -44,7 +44,7 @@ This is a greenfield Node.js CLI project for personal use. The tool is motivated
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
 | Use a deterministic project-local `data/todos.json` file for storage | Keeps persistence simple, transparent, and consistent across CLI runs in this repository | ✓ Good |
-| Use stable numeric item IDs for `todo done` | Allows users to reference tasks consistently even if list ordering changes | — Pending |
+| Use stable numeric item IDs for persisted todos and `todo done` | Allows users to reference tasks consistently even if list ordering changes | ✓ Good |
 | Use only Node.js built-in modules | Keeps the tool dependency-free and easy to run locally | ✓ Good |
 
 ## Evolution
@@ -65,4 +65,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-06-19 after Phase 1 verification*
+*Last updated: 2026-06-19 after Phase 2 verification*

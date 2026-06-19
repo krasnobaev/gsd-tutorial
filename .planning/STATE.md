@@ -3,10 +3,10 @@ gsd_state_version: '1.0'
 status: in_progress
 progress:
   total_phases: 3
-  completed_phases: 1
-  total_plans: 2
-  completed_plans: 2
-  percent: 33
+  completed_phases: 2
+  total_plans: 4
+  completed_plans: 4
+  percent: 67
 ---
 
 # Project State
@@ -16,21 +16,21 @@ progress:
 See: .planning/PROJECT.md (updated 2026-06-19)
 
 **Core value:** Managing personal to-dos from the terminal should be fast, simple, and reliable.
-**Current focus:** Phase 2 - Persistent Add/List Workflow
+**Current focus:** Phase 3 - Reliable Completion by Stable ID
 
 ## Current Position
 
-Phase: 2 of 3 (Persistent Add/List Workflow)
-Plan: 0 of 0 in current phase
+Phase: 3 of 3 (Reliable Completion by Stable ID)
+Plan: 0 of TBD in current phase
 Status: Ready for discussion
-Last activity: 2026-06-19 — Phase 2 context captured for add/list behavior, IDs, and timestamps.
+Last activity: 2026-06-19 — Phase 2 execution and verification completed for persisted add/list behavior.
 
-Progress: [███░░░░░░░] 33%
+Progress: [███████░░░] 67%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 2
+- Total plans completed: 4
 - Average duration: -
 - Total execution time: 0.0 hours
 
@@ -39,9 +39,10 @@ Progress: [███░░░░░░░] 33%
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 1 | 2 | 2 | - |
+| 2 | 2 | 2 | - |
 
 **Recent Trend:**
-- Last 5 plans: 01-01, 01-02
+- Last 5 plans: 01-01, 01-02, 02-01, 02-02
 - Trend: Positive
 
 ## Accumulated Context
@@ -54,6 +55,8 @@ Recent decisions affecting current work:
 - [Phase 1]: Preserve deterministic project-local storage at `data/todos.json`.
 - [Phase 1]: Keep the implementation Node.js built-ins only.
 - [Phase 1]: Help output stays terse, command-ordered, and example-driven.
+- [Phase 2]: Persist stable numeric IDs, UTC timestamps, and done state in each todo record.
+- [Phase 2]: Trim only surrounding whitespace on add input; allow duplicates and preserve internal spacing.
 
 ### Pending Todos
 
@@ -72,6 +75,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-06-19 00:28 +03:00
-Stopped at: Phase 2 context gathered
-Resume file: .planning/phases/02-persistent-add-list-workflow/02-CONTEXT.md
+Last session: 2026-06-19 02:01 +03:00
+Stopped at: Phase 2 verified and closed out
+Resume file: .planning/ROADMAP.md

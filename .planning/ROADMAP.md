@@ -13,7 +13,7 @@ This roadmap delivers a small, trustworthy local todo CLI in three phases: first
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Command Surface & Storage Bootstrap** - The CLI responds predictably and initializes project-local storage automatically.
-- [ ] **Phase 2: Persistent Add/List Workflow** - Users can save and review todos with stable numeric IDs.
+- [x] **Phase 2: Persistent Add/List Workflow** - Users can save and review todos with stable numeric IDs.
 - [ ] **Phase 3: Reliable Completion by Stable ID** - Users can finish tasks safely and get clear errors for invalid completion requests.
 
 ## Phase Details
@@ -44,8 +44,8 @@ Plans:
   4. Existing items keep the same numeric IDs as new items are added later.
 **Plans**: 2 plans
 Plans:
-- [ ] 02-01-PLAN.md — Ship the first persisted `add` → later `list` MVP slice with stable IDs and timestamps.
-- [ ] 02-02-PLAN.md — Finish trim/reject/duplicate input rules and monotonic ID regression coverage.
+- [x] 02-01-PLAN.md — Ship the first persisted `add` → later `list` MVP slice with stable IDs and timestamps.
+- [x] 02-02-PLAN.md — Finish trim/reject/duplicate input rules and monotonic ID regression coverage.
 
 ### Phase 3: Reliable Completion by Stable ID
 **Goal**: Users can complete saved todos by stable numeric ID without losing valid local data.
@@ -67,5 +67,5 @@ Phases execute in numeric order: 1 → 2 → 3
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Command Surface & Storage Bootstrap | 2/2 | Complete | 2026-06-19 |
-| 2. Persistent Add/List Workflow | 0/2 | Planned | - |
+| 2. Persistent Add/List Workflow | 2/2 | Complete | 2026-06-19 |
 | 3. Reliable Completion by Stable ID | 0/TBD | Not started | - |
