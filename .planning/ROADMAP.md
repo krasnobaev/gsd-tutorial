@@ -57,7 +57,10 @@ Plans:
   2. A later `todo list` shows the correct item as done while preserving its original numeric ID.
   3. User receives a clear error when `todo done` is given a non-numeric or nonexistent ID.
   4. After normal `add` and `done` runs, saved data remains valid and loadable on later CLI runs.
-**Plans**: TBD
+**Plans**: 2 plans
+Plans:
+- [ ] 03-01-PLAN.md — Ship the first end-to-end `todo done <id>` success slice and central safe-write persistence.
+- [ ] 03-02-PLAN.md — Finish exact `done` validation, rejection, and unchanged-storage regression coverage.
 
 ## Progress
 
@@ -68,4 +71,4 @@ Phases execute in numeric order: 1 → 2 → 3
 |-------|----------------|--------|-----------|
 | 1. Command Surface & Storage Bootstrap | 2/2 | Complete | 2026-06-19 |
 | 2. Persistent Add/List Workflow | 2/2 | Complete | 2026-06-19 |
-| 3. Reliable Completion by Stable ID | 0/TBD | Not started | - |
+| 3. Reliable Completion by Stable ID | 0/2 | Not started | - |
