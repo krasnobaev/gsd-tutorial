@@ -22,8 +22,8 @@ See: .planning/PROJECT.md (updated 2026-06-19)
 
 Phase: 3 of 3 (Reliable Completion by Stable ID)
 Plan: 0 of TBD in current phase
-Status: Ready for discussion
-Last activity: 2026-06-19 — Phase 2 execution and verification completed for persisted add/list behavior.
+Status: Ready for planning
+Last activity: 2026-06-19 — Phase 3 context captured for `todo done <id>` behavior and reliability rules.
 
 Progress: [███████░░░] 67%
 
@@ -75,6 +75,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-06-19 02:01 +03:00
-Stopped at: Phase 2 verified and closed out
-Resume file: .planning/ROADMAP.md
+Last session: 2026-06-19 04:18 +03:00
+Stopped at: Phase 3 context captured
+Resume file: .planning/phases/03-reliable-completion-by-stable-id/03-CONTEXT.md
