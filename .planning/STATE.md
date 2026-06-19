@@ -16,14 +16,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-06-19)
 
 **Core value:** Managing personal to-dos from the terminal should be fast, simple, and reliable.
-**Current focus:** milestone archived, ready for next milestone definition
+**Current focus:** v1.0 shipped in PR #1, ready for review/merge and next milestone definition
 
 ## Current Position
 
 Phase: 3 of 3 (Reliable Completion by Stable ID)
 Plan: 2 of 2 in current phase
-Status: Complete
-Last activity: 2026-06-19 — Milestone v1.0 archived after a passing milestone audit.
+Status: Complete — shipped in PR #1
+Last activity: 2026-06-19 — Milestone v1.0 shipped in PR #1 after passing audit and UAT.
 
 Progress: [██████████] 100%
 
@@ -67,7 +67,7 @@ None yet.
 
 ### Blockers/Concerns
 
-None — all roadmap phases are complete and verified.
+None — all roadmap phases are complete, verified, and shipped to PR #1.
 
 ## Deferred Items
 
@@ -78,5 +78,5 @@ None — all roadmap phases are complete and verified.
 ## Session Continuity
 
 Last session: 2026-06-19 14:05 +03:00
-Stopped at: Milestone v1.0 archived
-Resume file: .planning/MILESTONES.md
+Stopped at: Milestone v1.0 shipped in PR #1
+Resume file: https://github.com/krasnobaev/gsd-tutorial/pull/1
