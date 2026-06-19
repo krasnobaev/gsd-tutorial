@@ -158,3 +158,24 @@ test('duplicate titles are allowed and keep monotonic IDs across runs', async ()
     }
   });
 });
+
+test('successful add still leaves valid JSON after safe-write centralization', async () => {
+  await withRepoDataLock(async () => {
+    cleanupRepoData();
+
+    try {
+      const addResult = runCli(['add', 'buy milk']);
+      const rawStore = fs.readFileSync(repoTodosPath, 'utf8');
+      const parsedStore = JSON.parse(rawStore);
+      const listResult = runCli(['list']);
+
+      assert.equal(addResult.status, 0);
+      assert.equal(parsedStore.nextId, 2);
+      assert.equal(parsedStore.items[0].title, 'buy milk');
+      assert.equal(listResult.status, 0);
+      assert.equal(listResult.stdout, '1. [ ] buy milk\n');
+    } finally {
+      cleanupRepoData();
+    }
+  });
+});

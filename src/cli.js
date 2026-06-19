@@ -1,5 +1,5 @@
 const { renderHelp, renderCommandUsage } = require('./help');
-const { addTodo, listTodos } = require('./todo-service');
+const { addTodo, listTodos, completeTodo } = require('./todo-service');
 
 function write(stream, text) {
   stream.write(text);
@@ -32,6 +32,11 @@ function showAddSuccess(io, todo) {
   return 0;
 }
 
+function showDoneSuccess(io, todo) {
+  write(io.stdout, `Completed todo #${todo.id}: ${todo.title}\n`);
+  return 0;
+}
+
 function showTodoList(io, todos) {
   const output = todos
     .map((todo) => `${todo.id}. [${todo.done ? 'x' : ' '}] ${todo.title}`)
@@ -39,6 +44,15 @@ function showTodoList(io, todos) {
 
   write(io.stdout, `${output}\n`);
   return 0;
+}
+
+function parseTodoId(rawId) {
+  if (!/^[0-9]+$/.test(rawId)) {
+    return null;
+  }
+
+  const id = Number.parseInt(rawId, 10);
+  return id > 0 ? id : null;
 }
 
 function run(argv, io = process, options = {}) {
@@ -75,9 +89,27 @@ function run(argv, io = process, options = {}) {
       return showMissingArgument(io, 'done', 'Missing required ID for done.');
     }
 
-    write(io.stderr, `${command} is not implemented yet.\n`);
-    write(io.stderr, 'Use `todo list` or `todo help` for now.\n');
-    return 1;
+    if (rest.length > 1) {
+      return showMissingArgument(io, 'done', 'Too many arguments for done.');
+    }
+
+    const id = parseTodoId(rest[0]);
+
+    if (!id) {
+      return showMissingArgument(io, 'done', 'Todo ID must be a positive integer.');
+    }
+
+    try {
+      const todo = completeTodo(id, options);
+      return showDoneSuccess(io, todo);
+    } catch (error) {
+      if (error.code === 'TODO_NOT_FOUND' || error.code === 'TODO_ALREADY_DONE') {
+        write(io.stderr, `${error.message}\n`);
+        return 1;
+      }
+
+      throw error;
+    }
   }
 
   if (command === 'list') {

@@ -1,12 +1,12 @@
 ---
 gsd_state_version: '1.0'
-status: in_progress
+status: complete
 progress:
   total_phases: 3
-  completed_phases: 2
-  total_plans: 4
-  completed_plans: 4
-  percent: 67
+  completed_phases: 3
+  total_plans: 6
+  completed_plans: 6
+  percent: 100
 ---
 
 # Project State
@@ -16,21 +16,21 @@ progress:
 See: .planning/PROJECT.md (updated 2026-06-19)
 
 **Core value:** Managing personal to-dos from the terminal should be fast, simple, and reliable.
-**Current focus:** Phase 3 - Reliable Completion by Stable ID
+**Current focus:** v1 complete
 
 ## Current Position
 
 Phase: 3 of 3 (Reliable Completion by Stable ID)
-Plan: 0 of TBD in current phase
-Status: Ready for planning
-Last activity: 2026-06-19 — Phase 3 context captured for `todo done <id>` behavior and reliability rules.
+Plan: 2 of 2 in current phase
+Status: Complete
+Last activity: 2026-06-19 — Phase 3 executed and verified; the v1 roadmap is complete.
 
-Progress: [███████░░░] 67%
+Progress: [██████████] 100%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 4
+- Total plans completed: 6
 - Average duration: -
 - Total execution time: 0.0 hours
 
@@ -40,9 +40,10 @@ Progress: [███████░░░] 67%
 |-------|-------|-------|----------|
 | 1 | 2 | 2 | - |
 | 2 | 2 | 2 | - |
+| 3 | 2 | 2 | - |
 
 **Recent Trend:**
-- Last 5 plans: 01-01, 01-02, 02-01, 02-02
+- Last 5 plans: 02-01, 02-02, 03-01, 03-02
 - Trend: Positive
 
 ## Accumulated Context
@@ -57,6 +58,8 @@ Recent decisions affecting current work:
 - [Phase 1]: Help output stays terse, command-ordered, and example-driven.
 - [Phase 2]: Persist stable numeric IDs, UTC timestamps, and done state in each todo record.
 - [Phase 2]: Trim only surrounding whitespace on add input; allow duplicates and preserve internal spacing.
+- [Phase 3]: Accept leading-zero done IDs as their decimal value and reject malformed IDs with an exact positive-integer error plus usage.
+- [Phase 3]: Reject already-done completions without rewriting storage; successful add and done writes share one safe whole-document store path.
 
 ### Pending Todos
 
@@ -64,8 +67,7 @@ None yet.
 
 ### Blockers/Concerns
 
-- [Phase 3]: Choose the exact safe-write approach that keeps `data/todos.json` valid after normal `add` and `done` operations.
-- [Phase 3]: Confirm whether overlapping local writes are guarded or explicitly left out of v1.
+None — all roadmap phases are complete and verified.
 
 ## Deferred Items
 
@@ -75,6 +77,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-06-19 04:18 +03:00
-Stopped at: Phase 3 context captured
-Resume file: .planning/phases/03-reliable-completion-by-stable-id/03-CONTEXT.md
+Last session: 2026-06-19 13:46 +03:00
+Stopped at: Phase 3 verified and roadmap complete
+Resume file: .planning/phases/03-reliable-completion-by-stable-id/03-VERIFICATION.md

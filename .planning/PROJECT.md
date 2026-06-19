@@ -17,11 +17,13 @@ Managing personal to-dos from the terminal should be fast, simple, and reliable.
 - ✓ User can add a to-do item from the command line with stable numeric IDs and persisted timestamps — Phase 2
 - ✓ User can list saved to-do items from the command line with visible ID and done status — Phase 2
 - ✓ To-do items persist reliably in deterministic project-local `data/todos.json` storage across CLI runs — Phase 2
+- ✓ User can mark a saved to-do item as done by stable ID with exact success and error behavior — Phase 3
+- ✓ Saved data remains valid and loadable after normal successful `add` and `done` runs — Phase 3
+- ✓ The CLI runs using only Node.js built-in modules — validated through all shipped phases
 
 ### Active
 
-- [ ] User can mark a saved to-do item as done by stable ID.
-- [ ] The CLI runs using only Node.js built-in modules.
+None — Phase 1 through Phase 3 delivered the full v1 scope.
 
 ### Out of Scope
 
@@ -65,4 +67,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-06-19 after Phase 2 verification*
+*Last updated: 2026-06-19 after Phase 3 verification*

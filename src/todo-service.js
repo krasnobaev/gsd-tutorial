@@ -6,6 +6,12 @@ function createValidationError(message) {
   return error;
 }
 
+function createTodoError(code, message) {
+  const error = new Error(message);
+  error.code = code;
+  return error;
+}
+
 function addTodo(rawTitle, options = {}) {
   const title = rawTitle.trim();
 
@@ -35,7 +41,27 @@ function listTodos(options = {}) {
   return [...document.items].sort((left, right) => left.id - right.id);
 }
 
+function completeTodo(id, options = {}) {
+  const { document } = loadTodoStore(options);
+  const todo = document.items.find((item) => item.id === id);
+
+  if (!todo) {
+    throw createTodoError('TODO_NOT_FOUND', `Todo #${id} not found.`);
+  }
+
+  if (todo.done) {
+    throw createTodoError('TODO_ALREADY_DONE', `Todo #${id} is already done.`);
+  }
+
+  todo.done = true;
+  todo.updatedAt = new Date().toISOString();
+  saveTodoStore(document, options);
+
+  return todo;
+}
+
 module.exports = {
   addTodo,
-  listTodos
+  listTodos,
+  completeTodo
 };

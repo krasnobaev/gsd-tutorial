@@ -10,6 +10,6 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test test/phase1-cli.test.js test/phase2-persistence.test.js"
+    "test": "node --test test/phase1-cli.test.js test/phase2-persistence.test.js test/phase3-completion.test.js"
   }
 }

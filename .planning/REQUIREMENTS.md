@@ -11,18 +11,18 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [x] **CMD-01**: User can add a to-do item by running `todo add "<text>"`.
 - [x] **CMD-02**: User can list saved to-do items with visible stable numeric IDs and done status by running `todo list`.
-- [ ] **CMD-03**: User can mark a saved to-do item as done by stable numeric ID by running `todo done <id>`.
+- [x] **CMD-03**: User can mark a saved to-do item as done by stable numeric ID by running `todo done <id>`.
 
 ### Persistence
 
 - [x] **DATA-01**: User's to-do items persist across CLI runs in a deterministic project-local `data/todos.json` file.
 - [x] **DATA-02**: User can run the CLI before any data file exists and have the tool initialize valid empty storage automatically.
-- [ ] **DATA-03**: User's saved data remains valid if the CLI exits normally during add or done operations.
+- [x] **DATA-03**: User's saved data remains valid if the CLI exits normally during add or done operations.
 
 ### Usability
 
 - [x] **UX-01**: User receives clear usage guidance when they run an unknown command or omit required arguments.
-- [ ] **UX-02**: User receives a clear error when they provide a non-numeric or nonexistent ID to `todo done`.
+- [x] **UX-02**: User receives a clear error when they provide a non-numeric or nonexistent ID to `todo done`.
 
 ## v2 Requirements
 
@@ -57,12 +57,12 @@ Which phases cover which requirements. Updated during roadmap creation.
 |-------------|-------|--------|
 | CMD-01 | Phase 2 | Complete |
 | CMD-02 | Phase 2 | Complete |
-| CMD-03 | Phase 3 | Pending |
+| CMD-03 | Phase 3 | Complete |
 | DATA-01 | Phase 2 | Complete |
 | DATA-02 | Phase 1 | Complete |
-| DATA-03 | Phase 3 | Pending |
+| DATA-03 | Phase 3 | Complete |
 | UX-01 | Phase 1 | Complete |
-| UX-02 | Phase 3 | Pending |
+| UX-02 | Phase 3 | Complete |
 
 **Coverage:**
 - v1 requirements: 8 total
@@ -71,4 +71,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-06-18*
-*Last updated: 2026-06-19 after Phase 2 verification*
+*Last updated: 2026-06-19 after Phase 3 verification*

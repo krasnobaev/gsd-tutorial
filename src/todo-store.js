@@ -43,7 +43,16 @@ function loadTodoStore(options = {}) {
 function saveTodoStore(document, options = {}) {
   assertValidDocument(document);
   const todosPath = resolveTodosPath(options.baseDir);
-  fs.writeFileSync(todosPath, `${JSON.stringify(document, null, 2)}\n`, 'utf8');
+  const tempPath = `${todosPath}.${process.pid}.${Date.now()}.tmp`;
+  const payload = `${JSON.stringify(document, null, 2)}\n`;
+
+  try {
+    fs.writeFileSync(tempPath, payload, { encoding: 'utf8', flush: true });
+    fs.renameSync(tempPath, todosPath);
+  } catch (error) {
+    fs.rmSync(tempPath, { force: true });
+    throw error;
+  }
 }
 
 module.exports = {

@@ -14,7 +14,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Command Surface & Storage Bootstrap** - The CLI responds predictably and initializes project-local storage automatically.
 - [x] **Phase 2: Persistent Add/List Workflow** - Users can save and review todos with stable numeric IDs.
-- [ ] **Phase 3: Reliable Completion by Stable ID** - Users can finish tasks safely and get clear errors for invalid completion requests.
+- [x] **Phase 3: Reliable Completion by Stable ID** - Users can finish tasks safely and get clear errors for invalid completion requests.
 
 ## Phase Details
 
@@ -59,8 +59,8 @@ Plans:
   4. After normal `add` and `done` runs, saved data remains valid and loadable on later CLI runs.
 **Plans**: 2 plans
 Plans:
-- [ ] 03-01-PLAN.md — Ship the first end-to-end `todo done <id>` success slice and central safe-write persistence.
-- [ ] 03-02-PLAN.md — Finish exact `done` validation, rejection, and unchanged-storage regression coverage.
+- [x] 03-01-PLAN.md — Ship the first end-to-end `todo done <id>` success slice and central safe-write persistence.
+- [x] 03-02-PLAN.md — Finish exact `done` validation, rejection, and unchanged-storage regression coverage.
 
 ## Progress
 
@@ -71,4 +71,4 @@ Phases execute in numeric order: 1 → 2 → 3
 |-------|----------------|--------|-----------|
 | 1. Command Surface & Storage Bootstrap | 2/2 | Complete | 2026-06-19 |
 | 2. Persistent Add/List Workflow | 2/2 | Complete | 2026-06-19 |
-| 3. Reliable Completion by Stable ID | 0/2 | Not started | - |
+| 3. Reliable Completion by Stable ID | 2/2 | Complete | 2026-06-19 |
