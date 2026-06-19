@@ -16,14 +16,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-06-19)
 
 **Core value:** Managing personal to-dos from the terminal should be fast, simple, and reliable.
-**Current focus:** v1 complete
+**Current focus:** milestone archived, ready for next milestone definition
 
 ## Current Position
 
 Phase: 3 of 3 (Reliable Completion by Stable ID)
 Plan: 2 of 2 in current phase
 Status: Complete
-Last activity: 2026-06-19 — Phase 3 executed and verified; the v1 roadmap is complete.
+Last activity: 2026-06-19 — Milestone v1.0 archived after a passing milestone audit.
 
 Progress: [██████████] 100%
 
@@ -77,6 +77,6 @@ None — all roadmap phases are complete and verified.
 
 ## Session Continuity
 
-Last session: 2026-06-19 13:46 +03:00
-Stopped at: Phase 3 verified and roadmap complete
-Resume file: .planning/phases/03-reliable-completion-by-stable-id/03-VERIFICATION.md
+Last session: 2026-06-19 14:05 +03:00
+Stopped at: Milestone v1.0 archived
+Resume file: .planning/MILESTONES.md

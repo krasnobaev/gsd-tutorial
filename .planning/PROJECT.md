@@ -8,6 +8,19 @@ Todo CLI is a small Node.js command-line tool for managing personal to-do items 
 
 Managing personal to-dos from the terminal should be fast, simple, and reliable.
 
+## Current State
+
+- **Shipped version:** v1.0 on 2026-06-19
+- **Delivered scope:** `todo add`, `todo list`, and `todo done` with deterministic project-local JSON persistence, stable numeric IDs, and exact CLI validation/help behavior
+- **Runtime:** Node.js built-ins only
+
+## Next Milestone Goals
+
+- Editing existing todos
+- Deleting or archiving todos
+- Organization features such as tags, priorities, or projects
+- Scheduling features such as due dates and recurrence
+
 ## Requirements
 
 ### Validated
