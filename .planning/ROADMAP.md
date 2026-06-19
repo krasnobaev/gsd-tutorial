@@ -42,7 +42,10 @@ Plans:
   2. User can run `todo list` and see saved items with visible stable numeric IDs and done status.
   3. User can stop and rerun the CLI and still see the same saved items in project-local `data/todos.json`.
   4. Existing items keep the same numeric IDs as new items are added later.
-**Plans**: TBD
+**Plans**: 2 plans
+Plans:
+- [ ] 02-01-PLAN.md — Ship the first persisted `add` → later `list` MVP slice with stable IDs and timestamps.
+- [ ] 02-02-PLAN.md — Finish trim/reject/duplicate input rules and monotonic ID regression coverage.
 
 ### Phase 3: Reliable Completion by Stable ID
 **Goal**: Users can complete saved todos by stable numeric ID without losing valid local data.
@@ -64,5 +67,5 @@ Phases execute in numeric order: 1 → 2 → 3
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Command Surface & Storage Bootstrap | 2/2 | Complete | 2026-06-19 |
-| 2. Persistent Add/List Workflow | 0/TBD | Not started | - |
+| 2. Persistent Add/List Workflow | 0/2 | Planned | - |
 | 3. Reliable Completion by Stable ID | 0/TBD | Not started | - |

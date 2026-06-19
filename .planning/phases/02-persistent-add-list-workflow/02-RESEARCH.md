@@ -274,17 +274,13 @@ test('add then list persists across runs', () => {
 | A2 | `list` should remain fully read-only and never rewrite the file [ASSUMED]. | Common Pitfalls | Low — if implementation chooses a normalization pass on read, tests must explicitly lock that behavior. |
 | A3 | Ad hoc shell-script test harnesses are an alternative some teams would otherwise reach for [ASSUMED]. | Don't Hand-Roll | Low — the recommendation still stands because native Node tools are verified and sufficient. |
 
-## Open Questions
+## Open Questions (RESOLVED)
 
 1. **Should Phase 2 validate each stored item shape on load, or only the root `{ nextId, items }` shape?**
-   - What we know: Phase 1 validates only root structure today [VERIFIED: codebase].
-   - What's unclear: Whether malformed item entries should fail fast now or wait for Phase 3’s stronger reliability work [VERIFIED: codebase].
-   - Recommendation: Validate item fields in the new store module now because Phase 2 is the first phase that depends on actual item records [VERIFIED: codebase].
+   - Resolution: **Validate each stored item shape on load in Phase 2.** This is the first phase that depends on real persisted item records, so malformed items should fail fast in the new store module rather than being silently accepted. [RESOLVED: Phase 2 planning direction]
 
 2. **How should control characters in titles be handled?**
-   - What we know: Locked decisions cover trimming and duplicate handling, but not tabs/newlines/ANSI control characters [VERIFIED: codebase].
-   - What's unclear: Whether the CLI should preserve them literally or reject them for stable terminal output [VERIFIED: codebase].
-   - Recommendation: Keep scope narrow for Phase 2; preserve current command contract unless the planner sees a concrete test need, and note this as a follow-up if needed [ASSUMED].
+   - Resolution: **Reject control-character-bearing titles in Phase 2 only if they would break the terminal-facing contract; otherwise preserve current scope and keep the validation focused on trim/reject-empty behavior.** The planner remains free to keep Phase 2 narrow unless a concrete test case requires stricter rejection. [RESOLVED: Phase 2 planning direction]
 
 ## Environment Availability
 
